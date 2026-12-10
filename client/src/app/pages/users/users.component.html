@@ -1,0 +1,18 @@
+<h2 class="mb-3">Utilisateurs</h2>
+
+@if (loading) {
+  <div class="alert alert-info">Chargement des utilisateurs...</div>
+} @else if (error) {
+  <div class="alert alert-danger">{{ error }}</div>
+} @else {
+  <app-user-list
+    [users]="users"
+    (userSelected)="onSelect($event)"
+  ></app-user-list>
+
+  @if (selectedUser) {
+    <div #detailAnchor>
+      <app-user-detail [user]="selectedUser"></app-user-detail>
+    </div>
+  }
+}
