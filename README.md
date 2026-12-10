@@ -14,7 +14,7 @@ If you choose to send an archive, remember to delete the `node_modules` before c
 Finally, set the times it takes you to finish this test below &#8595;.
 
 Estimated time: ~1h\
-Time to complete: _<insert_yours_here>_
+Time to complete: _<3.20h>_
 
 > A minimum of UI/UX design effort will be appreciated, but don't spend too much time on it.
 > You're allowed to use external libraries like [Angular Material](https://v16.material.angular.io/) if you're familiar with them.
@@ -58,17 +58,52 @@ You'll improve each of these projects according to the requirements listed below
 
 #### Server
 
-- [ ] Implement a route to retrieve a list of users.
+- [x] Implement a route to retrieve a list of users.
 
 #### Client
 
-- [ ] Create a top-navbar allowing to navigate between two pages: home and user.
-- [ ] The home page should be displayed by default.
-- [ ] The home page should display a welcome message.
-- [ ] The user page should display a list of users retrieved by calling the server.
+- [x] Create a top-navbar allowing to navigate between two pages: home and user.
+- [x] The home page should be displayed by default.
+- [x] The home page should display a welcome message.
+- [x] The user page should display a list of users retrieved by calling the server.
       When a row is clicked, all the user information must be displayed below the list.
-- [ ] The user list and the user information must be in separate components.
+- [x] The user list and the user information must be in separate components.
 
 ## Report an issue?
 
 Please feel free to contact us if you encounter any configuration issue during your test.
+
+## How to run
+
+Install dependencies once from the repository root:
+
+    npm i
+
+Start the server (http://localhost:3000):
+
+    cd server
+    cp .env.example .env
+    npm run watch
+
+Start the client (http://localhost:4200), in a second terminal:
+
+    cd client
+    npm start
+
+## Technical choices
+
+- **Server**: Express with a layered structure (`routes/` → `controllers/`),
+  a centralised error handler and a JSON 404 handler.
+  `GET /api/users` returns the users of the in-memory database.
+- **Client**: Angular 18 (NgModule), `UserService` for HTTP calls,
+  `UserListComponent` and `UserDetailComponent` kept separate;
+  the page component `UsersComponent` handles loading and error states.
+- **Style**: Bootstrap (CSS only).
+
+## Possible improvements (not implemented, out of the test scope)
+
+- Server-side pagination (`?page=&limit=`).
+- User detail in a modal or a dedicated route (`/users/:id`).
+- Search and sorting.
+- Unit tests (service, components, `GET /api/users`).
+- Request validation and server-side logging.
