@@ -1,0 +1,21 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "API for user management",
+  "main": "src/index.js",
+  "author": "GABBADI Anas",
+  "scripts": {
+    "watch": "nodemon src/index.js",
+    "start": "node src/index.js",
+    "lint": "eslint --fix .",
+    "prettier": "prettier --write '**/*.{js,md}' --cache-location=.prettiercache"
+  },
+  "dependencies": {
+    "cors": "2.8.5",
+    "dotenv": "^18.0.10",
+    "express": "4.21.2"
+  },
+  "devDependencies": {
+    "nodemon": "3.1.0"
+  }
+}
